@@ -1,6 +1,6 @@
 # orders-api
 
-**This repository is a purpose-built fixture for the Dependency Night Shift hackathon.**
+**This repository is a purpose-built fixture for the Dependency Night Shift **
 Its dependencies are **deliberately stale** (pinned to exact, roughly two-year-old versions) so
 an automated dependency-upgrade system has realistic work to do. Do not use it as a real service.
 
