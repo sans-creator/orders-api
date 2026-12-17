@@ -3,6 +3,14 @@ const { createApp } = require('../src/app');
 
 const body = { customer: 'al', items: [{ sku: 'A', qty: 2, price: 5 }] };
 
+test('CORS allows only configured origin', async () => {
+  const app = createApp();
+  const ok = await request(app).get('/health').set('Origin', 'http://localhost:3000');
+  expect(ok.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+  const bad = await request(app).get('/health').set('Origin', 'http://evil.example');
+  expect(bad.headers['access-control-allow-origin']).toBeUndefined();
+});
+
 test('GET /health', async () => {
   const res = await request(createApp()).get('/health');
   expect(res.status).toBe(200);

@@ -2,11 +2,12 @@
 const express = require('express');
 const cors = require('cors');
 const morgan = require('morgan');
+const config = require('./config');
 const { createOrderService } = require('./orderService');
 
 function createApp(service = createOrderService()) {
   const app = express();
-  app.use(cors());
+  app.use(cors({ origin: config.corsOrigins, methods: ['GET', 'POST'] }));
   app.use(express.json());
   if (process.env.NODE_ENV !== 'test') app.use(morgan('tiny'));
 
