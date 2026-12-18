@@ -4,7 +4,9 @@
   "description": "Fixture service for the Dependency Night Shift hackathon",
   "main": "src/server.js",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/server.js",
     "test": "jest",
@@ -13,7 +15,7 @@
   "dependencies": {
     "axios": "0.27.2",
     "chalk": "4.1.2",
-    "commander": "9.5.0",
+    "commander": "15.1.0",
     "cors": "2.8.5",
     "dayjs": "1.11.7",
     "dotenv": "16.0.3",
@@ -24,8 +26,13 @@
     "uuid": "8.3.2"
   },
   "jest": {
-    "coverageReporters": ["lcov", "text-summary"],
-    "collectCoverageFrom": ["src/**/*.js"]
+    "coverageReporters": [
+      "lcov",
+      "text-summary"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
   },
   "devDependencies": {
     "eslint": "8.30.0",
