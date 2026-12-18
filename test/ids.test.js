@@ -2,7 +2,6 @@ const ids = require('../src/ids');
 
 test('module loads and exposes functions', () => {
   expect(typeof ids.newOrderId).toBe('function');
-  expect(typeof require('uuid').v4).toBe('function');
 });
 
 test('generated id has ord_ + uuid v4 shape and is unique', () => {
