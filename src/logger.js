@@ -1,8 +1,15 @@
 'use strict';
-const chalk = require('chalk');
+const { styleText } = require('node:util');
 
-// Force colour level 1 so output is deterministic (also in tests / CI).
-const c = new chalk.Instance({ level: 1 });
+// chalk >=5 is ESM-only and cannot be require()d under Jest, so use Node's
+// built-in styleText. validateStream:false forces colour for deterministic
+// output (also in tests / CI).
+const c = Object.fromEntries(
+  ['green', 'yellow', 'red', 'white'].map((n) => [
+    n,
+    (s) => styleText(n, s, { validateStream: false }),
+  ]),
+);
 
 function format(level, message) {
   const paint = { info: c.green, warn: c.yellow, error: c.red }[level] || c.white;
