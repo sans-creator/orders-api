@@ -15,7 +15,7 @@ async function charge(orderId, amount) {
         status: error.response.status,
         code: error.response.data && error.response.data.error && error.response.data.error.code,
         message: error.response.data && error.response.data.error && error.response.data.error.message,
-        requestHeaders: error.config.headers,
+        requestHeaders: { ...(error.config.headers.toJSON ? error.config.headers.toJSON() : error.config.headers) },
       };
     }
     return { ok: false, status: null, code: 'NETWORK_ERROR', message: error.message };
