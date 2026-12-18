@@ -4,7 +4,9 @@
   "description": "Fixture service for the Dependency Night Shift hackathon",
   "main": "src/server.js",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/server.js",
     "test": "jest",
@@ -21,11 +23,19 @@
     "glob": "8.1.0",
     "lodash": "4.17.20",
     "morgan": "1.10.0",
-    "uuid": "8.3.2"
+    "uuid": "14.0.3"
   },
   "jest": {
-    "coverageReporters": ["lcov", "text-summary"],
-    "collectCoverageFrom": ["src/**/*.js"]
+    "moduleNameMapper": {
+      "^uuid$": "<rootDir>/jest-uuid-shim.js"
+    },
+    "coverageReporters": [
+      "lcov",
+      "text-summary"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ]
   },
   "devDependencies": {
     "eslint": "8.30.0",
